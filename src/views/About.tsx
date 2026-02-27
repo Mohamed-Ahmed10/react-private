@@ -1,12 +1,22 @@
-import Table from "../components/Table";
+import { useCallback, useState } from "react";
+import Btn from "../components/Btn";
 
-export default function About(props: { custom: string, course: string }) {
+export default function About() {
+
+    const [counter, setCounter] = useState<number>(0)
+
+    function handleCounter() {
+        setCounter(c => c + 1)
+    }
+
+    const incrementCallBack = useCallback(handleCounter, [])
 
     return (
         <div>
-            <h2>About</h2>
-            {/* <Table custom={props.custom} course={props.course} /> */}
-            <Table {...props} />
+            Hello this is about
+            <hr />
+            <h1>{counter}</h1>
+            <Btn handle={incrementCallBack} />
         </div>
     )
 }

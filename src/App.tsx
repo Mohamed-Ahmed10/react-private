@@ -1,33 +1,29 @@
-import { useState } from 'react'
-import './App.css'
-import Card from './components/Card'
-import TodoList from './components/Todo'
-import About from './views/About'
+import { useContext, useState } from 'react';
+import './App.css';
+import { themeContext } from './context/ThemeProvider';
+import Nav from './layout/Nav';
+import About from './views/About';
+import Contact from './views/Contact';
+import Products from "./views/Products";
 
 function App() {
-  let data = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.";
-  let myCourse = "React JS";
-  // let username = "Yahia "
-  let [username, setUsername] = useState<string>("Yahia")
+  const theme = useContext(themeContext)
+  let [show, setShow] = useState<boolean>(true)
 
-  const handleUsername = () => {
-    // username = "Mohamed"
-    setUsername("Mohamed")
-    console.log(username)
-  }
+  // const name = "Mohamed",
+  //   lastName = "Ahmed"
+  // const username = `${name} ${lastName}`
+
 
   return (
-    <>
-      {username}
-      <button onClick={handleUsername}>Change</button>
+    <div className={theme?.theme}>
+      <Nav />
+      <About />
+      <Contact />
       <hr />
-      <Card>
-        <p>This is content inside the card</p>
-      </Card>
-      <TodoList />
-      <hr />
-      <About custom={data} course={myCourse} />
-    </>
+      <button onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
+      {show && <Products />}
+    </div>
   )
 }
 
