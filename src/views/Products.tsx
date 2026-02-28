@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import type { Product } from "../interfaces/product"
 
 export default function Products() {
@@ -35,7 +36,9 @@ export default function Products() {
                 loading
                     ? 'Loading'
                     : <ul>
-                        {products.map(product => <li key={product.id}>{product.title}</li>)}
+                        {products.map(product => <li key={product.id}>
+                            <Link to={`/products/${product.id}`}>{product.title}</Link>
+                        </li>)}
                     </ul>
             }
         </div>

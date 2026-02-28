@@ -1,28 +1,31 @@
-import { useContext, useState } from 'react';
+import { useContext } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import './App.css';
 import { themeContext } from './context/ThemeProvider';
 import Nav from './layout/Nav';
 import About from './views/About';
 import Contact from './views/Contact';
+import Home from './views/Home';
+import NotFound from './views/not-found';
+import ProductDetails from './views/Product-details';
 import Products from "./views/Products";
 
 function App() {
   const theme = useContext(themeContext)
-  let [show, setShow] = useState<boolean>(true)
-
-  // const name = "Mohamed",
-  //   lastName = "Ahmed"
-  // const username = `${name} ${lastName}`
-
 
   return (
     <div className={theme?.theme}>
       <Nav />
-      <About />
-      <Contact />
-      <hr />
-      <button onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
-      {show && <Products />}
+
+      <Routes>
+        <Route path='/' Component={Home} />
+        <Route path='/about' element={<About />} />
+        <Route path='/contact' Component={Contact} />
+        <Route path='/products' Component={Products} />
+        <Route path='/products/:id' Component={ProductDetails} />
+        <Route path='/*' Component={NotFound} />
+      </Routes>
+
     </div>
   )
 }
